@@ -10,6 +10,7 @@
   --content-max-width:1200px; --page-gutter:24px;
 }
 * { box-sizing:border-box; }
+[hidden] { display:none!important; }
 html { scroll-behavior:smooth; }
 body { margin:0; color:var(--color-text-primary); background:var(--color-background); font:400 16px/24px var(--font-family); }
 body:has(dialog[open]) { overflow:hidden; }
@@ -73,10 +74,24 @@ main { min-height:720px; }
 .field-label,.field-helper { display:block; color:var(--color-text-muted); font-size:11px; line-height:16px; }
 .field strong { display:block; margin:2px 0; color:var(--color-text-primary); font-size:14px; line-height:20px; }
 .field-helper { color:var(--color-text-faint); }
-.guest-strip { display:flex; align-items:center; gap:var(--space-3); padding:var(--space-4) var(--space-6); border-top:1px solid var(--color-border); }
-.guest-avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; color:var(--color-navy); background:var(--color-primary-light); font-weight:700; }
+.guest-box { display:flex; align-items:flex-start; gap:var(--space-3); margin-bottom:var(--space-6); padding:var(--space-5) var(--space-6); }
+.guest-box strong { display:block; margin:var(--space-1) 0; overflow-wrap:anywhere; color:var(--color-navy); font-size:20px; line-height:28px; }
+.guest-box .field-helper { font-size:13px; }
+.guest-box-message { margin:var(--space-2) 0 0; color:var(--color-text-secondary); font-size:14px; }
+.guest-box .button-secondary { margin-top:var(--space-3); }
+.guest-box:not([data-status="loaded"]) .guest-box-label { display:none; }
+.guest-box[data-status="error"] strong,.guest-box[data-status="invalid"] strong { color:var(--color-coral); font-size:18px; }
+.guest-avatar { display:grid; flex:0 0 36px; place-items:center; width:36px; height:36px; border-radius:50%; color:var(--color-navy); background:var(--color-primary-light); font-weight:700; }
 .guest-avatar [data-lucide] { width:20px; height:20px; stroke-width:2; }
-.guest-strip strong { display:block; font-size:14px; line-height:20px; }
+.schedule-events { margin-top:var(--space-2); border-top:1px dashed var(--color-border); }
+.schedule-tabs { display:flex; gap:var(--space-2); margin-top:var(--space-4); border-bottom:1px solid var(--color-border); }
+.schedule-tab { margin-bottom:-1px; padding:var(--space-2) var(--space-3); border:0; border-bottom:3px solid transparent; background:transparent; color:var(--color-text-muted); font-size:14px; font-weight:600; }
+.schedule-tab[aria-selected="true"] { border-bottom-color:var(--color-primary); color:var(--color-primary); }
+.schedule-panel { display:grid; gap:var(--space-1); padding-top:var(--space-4); }
+.schedule-panel span { color:var(--color-text-muted); font-size:12px; line-height:18px; }
+.schedule-panel strong { color:var(--color-navy); font-size:24px; line-height:30px; letter-spacing:-.03em; }
+input[readonly] { background:var(--color-surface-muted); color:var(--color-text-secondary); cursor:default; }
+select:disabled { background:var(--color-surface-muted); color:var(--color-text-secondary); cursor:not-allowed; }
 .route-divider { display:grid; place-items:center; color:var(--color-primary); }
 .search-footer { display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); padding:var(--space-4) var(--space-6); border-top:1px solid var(--color-border); background:var(--color-surface-muted); }
 .secure-note { display:flex; align-items:center; gap:var(--space-2); color:var(--color-text-muted); font-size:12px; }
@@ -104,7 +119,7 @@ main { min-height:720px; }
 .schedule-route strong,.pass-route strong { display:block; margin:var(--space-1) 0; color:var(--color-navy); font-size:32px; line-height:36px; letter-spacing:-.05em; }
 .align-right { text-align:right; }
 .route-plane { color:var(--color-primary); transform:rotate(0deg); }
-.schedule-facts { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:var(--space-4); padding:var(--space-6) 0; }
+.schedule-facts { display:grid; grid-template-columns:1.4fr 1fr; gap:var(--space-4); padding:var(--space-6) 0; }
 .schedule-facts strong,.pass-grid strong { display:block; margin-top:var(--space-1); color:var(--color-text-primary); font-size:14px; line-height:20px; }
 .schedule-facts small { color:var(--color-text-faint); font-size:12px; }
 .venue-card > p { color:var(--color-text-secondary); }

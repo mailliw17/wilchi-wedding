@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>WilChi — Opening your invitation…</title>
+  <!-- Warm up the invitation API while the redirect happens. -->
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
+  <script>
+    // GitHub Pages serves this page for any path it doesn't know, such as /wilchi-wedding/K7Q2XM
+    // or /wilchi-wedding/index.html/K7Q2XM. Hand the last path segment to the invitation as ?pnr=.
+    // index.html then shows the short link, <site>/K7Q2XM, in the address bar again.
+    (() => {
+      const parts = location.pathname.split('/').filter(Boolean);
+      const code = parts.length ? parts[parts.length - 1] : '';
+      // A project site lives under /<repository>/; a custom domain serves the site from /.
+      const base = location.hostname.endsWith('.github.io') && parts.length > 1 ? `/${parts[0]}/` : '/';
+      location.replace(`${base}?pnr=${encodeURIComponent(code)}${location.hash}`);
+    })();
+  </script>
+</head>
+<body>
+  <noscript>Please turn on JavaScript to open your WilChi wedding invitation.</noscript>
+</body>
+</html>
